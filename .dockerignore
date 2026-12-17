@@ -1,0 +1,14 @@
+
+.git
+.gitignore
+.env
+.env.*
+!.env.example
+
+build/
+nbproject/private/
+prototipo/
+
+*.log
+.DS_Store
+Thumbs.db

@@ -1,6 +1,6 @@
 package sistemaexperto;
 
-public class EvaluadorDeEdad {
+class EvaluadorDeEdad {
     private String persona;
 
     public EvaluadorDeEdad(int edad) {

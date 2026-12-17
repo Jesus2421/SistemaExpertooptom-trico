@@ -1,6 +1,7 @@
 package sistemaexperto;
 import Rule.*;
 
+
 /**
  *
  * @author Familia campos

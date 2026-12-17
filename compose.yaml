@@ -1,0 +1,32 @@
+
+services:
+  mysql:
+    image: mariadb:10.11
+    container_name: sistemaexperto-db
+    restart: unless-stopped
+
+    environment:
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
+      MARIADB_DATABASE: optica
+      MARIADB_USER: ${DB_USER}
+      MARIADB_PASSWORD: ${DB_PASSWORD}
+
+    volumes:
+      - optica_data:/var/lib/mysql
+      - ./src/basededatos/optica.sql:/docker-entrypoint-initdb.d/01-optica.sql:ro
+
+    networks:
+      - sistemaexperto-network
+
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  optica_data:
+
+networks:
+  sistemaexperto-network:
+    driver: bridge
